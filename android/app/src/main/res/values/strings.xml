@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Year Grid</string>
+    <string name="wallpaper_label">Year Grid · นับวัน</string>
+    <string name="wallpaper_description">ตารางนับวันทั้งปี พร้อมนาฬิกาเรียลไทม์ นับถอยหลัง และหลอด 24 ชม.</string>
+</resources>

@@ -1,18 +1,23 @@
-# Year Grid · นับวัน (Mobile PWA)
+# Year Grid · นับวัน (Android Live Wallpaper + Mobile PWA)
 
-เว็บแอปนับวันทั้งปีสำหรับเปิดบนมือถือ Android (และใช้ได้บน iOS / Desktop) มาพร้อม:
+repo นี้รวมทั้ง 2 เวอร์ชันสำหรับมือถือ Android (ใช้ฐานโค้ดและดีไซน์โทนดำ–เขียว–เหลืองเดียวกัน):
 
-- ตารางนับวันทั้งปีโทนดำ–เขียว–เหลือง (20×19 บนมือถือแนวตั้ง, 25 คอลัมน์บนแท็บเล็ต/คอม)
-- นาฬิกาเรียลไทม์ (`HH:MM:SS`) + นับถอยหลังก่อนหมดวัน + วันที่ภาษาไทย
-- หลอดความคืบหน้า 24 ชม. พร้อม `%` และขีดแบ่งช่วง `00:00`–`24:00`
-- แตะที่ช่องวันไหนก็ได้เพื่อดูวันที่และจำนวนวันที่ผ่านไป/เหลือ
-- ปุ่มพระอาทิตย์มุมขวาบนสำหรับเปิดหน้าจอค้างไว้ (Screen Wake Lock)
-- ทำงานแบบออฟไลน์ได้ผ่าน Service Worker (`sw.js`)
+## 1. Android Live Wallpaper (`.apk`) — แปะเป็นพื้นหลังหน้า Home / Lock Screen
 
-## เปิดใช้งานด้วย GitHub Pages
+Native Kotlin `WallpaperService` + `Canvas` (เบาเครื่อง, ออฟไลน์ 100%, หยุดนับอัตโนมัติเมื่อปิดหน้าจอ)
 
-1. ไปที่ **Settings → Pages** ของ repo นี้
-2. เลือก **Source:** `Deploy from a branch`
-3. เลือก Branch: `main` และโฟลเดอร์ `/ (root)` แล้วกด **Save**
-4. เปิดลิงก์ `https://preally.github.io/Mobile-DateCount/` บนมือถือ Android (Chrome)
-5. แตะเมนู **⋮ → Add to Home screen (เพิ่มไปยังหน้าจอโฮม) → Install**
+### วิธีดาวน์โหลดและติดตั้ง
+1. ไปที่หน้า **Releases** ของ repo นี้: https://github.com/Preally/Mobile-DateCount/releases/tag/latest
+2. ดาวน์โหลดไฟล์ **`YearGridWallpaper.apk`** ลงมือถือ Android (8.0+)
+3. แตะเปิดไฟล์เพื่อติดตั้ง *(หากขึ้นเตือนจากแหล่งที่ไม่รู้จัก ให้กดอนุญาต "Install unknown apps" สำหรับเบราว์เซอร์)*
+4. เปิดแอป **Year Grid** → กดปุ่ม **"ตั้งเป็น Live Wallpaper"** → เลือก **หน้าหลัก** หรือ **หน้าหลักและหน้าจอล็อก**
+
+> หมายเหตุ: APK ถูกคอมไพล์อัตโนมัติผ่าน GitHub Actions ([build-apk.yml](.github/workflows/build-apk.yml)) และเป็นแบบ debug-signed สำหรับติดตั้งใช้ส่วนตัว
+
+---
+
+## 2. Mobile PWA (เปิดผ่านเบราว์เซอร์ / ติดตั้งไอคอนหน้าโฮม)
+
+- เปิดลิงก์ **https://preally.github.io/Mobile-DateCount/** บนมือถือ Android (Chrome)
+- แตะเมนู **⋮ → Add to Home screen / Install app**
+- ใช้งานได้แบบออฟไลน์ผ่าน Service Worker (`sw.js`) พร้อมปุ่มพระอาทิตย์สำหรับเปิดหน้าจอค้างไว้ (Screen Wake Lock)
